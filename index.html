@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Kushagra Sharan studies Data Science and Engineering at Manipal and builds retrieval and machine-learning systems.">
   <meta property="og:title" content="Kushagra Sharan">
-  <meta property="og:description" content="Retrieval, inference, and data systems for real-world workflows.">
+  <meta property="og:description" content="Local language models, retrieval, and the engineering behind an answer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kushagrasharan.me/">
   <link rel="canonical" href="https://kushagrasharan.me/">
-  <title>Kushagra Sharan</title>
+  <title>Kushagra Sharan — AI &amp; systems engineering</title>
   <style>
     :root{--ink:#171717;--muted:#666;--line:#e7e7e7;--link:#171717;--width:700px;color-scheme:light;scroll-behavior:smooth}
     *,*::before,*::after{box-sizing:border-box}
@@ -42,11 +43,7 @@
     .item-title a{text-decoration:none;position:relative}
     .item-title a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
     .item-title a:hover::after,.item-title a:focus-visible::after{transform:scaleX(1)}
-    .item:hover .item-title,.item:focus-within .item-title{transform:translateX(2px);color:#444}
     .item p{margin:0;color:var(--muted);transition:color .22s ease,transform .22s ease}
-    .item:hover p{color:#444;transform:translateX(2px)}
-    .motion-ready .item.reveal-row{opacity:0;transform:translateY(10px);filter:blur(1px)}
-    .motion-ready .item.reveal-row.is-visible{opacity:1;transform:none;filter:none;transition:opacity .42s cubic-bezier(.16,1,.3,1) var(--row-delay,0ms),transform .42s cubic-bezier(.16,1,.3,1) var(--row-delay,0ms),filter .42s ease var(--row-delay,0ms)}
     .hover-text{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 1px;transition:background-size .22s ease,color .22s ease}
     .hover-text:hover{background-size:100% 1px;color:#444}
     .item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
@@ -90,15 +87,10 @@
     #projects .item-title a::after{background:linear-gradient(90deg,var(--signal),var(--signal-soft))}
     #projects .item:hover .item-title,#projects .item:focus-within .item-title{color:var(--signal)}
     .name{display:inline-block;transition:transform .35s ease}
-    .name:hover{transform:translateY(-1px)}
-    @supports(background-clip:text){
-      h1,h2,.name{background-image:linear-gradient(110deg,#171717 25%,#344f64 42%,#806447 49%,#171717 65%);background-size:250% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;color:transparent;transition:background-position .8s ease,transform .35s ease}
-      h1:hover,h2:hover,.name:hover,.name:focus-visible{background-position:0 0}
-    }
     .hover-text{background-image:linear-gradient(90deg,#344f64,#b1a18d,#344f64)}
     @keyframes data-flow{to{stroke-dashoffset:-198}}
     @keyframes node-pulse{0%,100%{opacity:.3;transform:scale(.75)}50%{opacity:.9;transform:scale(1.15)}}
-    @media(min-width:1140px){.project-diagram{display:block}}
+    @media(min-width:1280px){.project-diagram{display:block}}
     @media(prefers-reduced-motion:reduce){.project-diagram *{animation:none!important}.name:hover{transform:none}}
 
     #experience .section-list{position:relative}
@@ -148,15 +140,138 @@
     .margin-art:hover .film-frame:nth-child(1){transform:translateY(-3px)}
     .margin-art:hover .film-frame:nth-child(3){transform:translateY(3px)}
     @keyframes film-exposure{0%,65%,100%{opacity:.015}15%,40%{opacity:.13}}
+
+    /* Editorial refinement: the content keeps its measure; diagrams occupy the margin. */
+    :root{--muted:#626262;--steel:#344f64;--bronze:#806447}
+    ::selection{background:#dee7ec;color:#171717}
+    body{font-size:16px;line-height:1.7}
+    .skip{position:fixed;z-index:100}
+    :is(a,summary,button):focus-visible{outline:2px solid var(--steel);outline-offset:5px;border-radius:1px}
+    header{padding:30px 0 24px;box-shadow:0 0 0 100vmax rgba(255,255,255,.98);clip-path:inset(0 -100vmax)}
+    nav a{padding:7px 0}
+    nav a::after{bottom:4px}
+    main{padding-top:60px;scroll-margin-top:108px}
+    p{text-wrap:pretty}
+    section{margin-bottom:72px;scroll-margin-top:108px}
+    .about{padding-bottom:6px}
+    h1{font:400 clamp(34px,4.5vw,46px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:0 0 26px;text-wrap:balance}
+    h2{font-size:19px;letter-spacing:-.025em;margin-bottom:18px;font-weight:500}
+    .about .intro{font-size:18px;line-height:1.65;max-width:58ch;margin-bottom:17px}
+    .about .about-context{color:var(--muted);font-size:15px;max-width:65ch}
+    .intro-links{display:flex;gap:27px;flex-wrap:wrap;margin-top:25px;font-size:14px}
+    .intro-links a{text-decoration-color:#ccc;text-underline-offset:5px;padding:4px 0}
+    .intro-links a span{display:inline-block;margin-left:3px;transition:transform .2s}
+    .intro-links a:hover span{transform:translateY(2px)}
+    #about::before{inset:-35px -16px -10px;opacity:.4;background-position:30px 0}
+    #about:hover::before{opacity:.65}
+    .item{grid-template-columns:158px minmax(0,1fr);gap:26px;padding:22px 0}
+    .item-title{line-height:1.45;font-weight:500}
+    .item small{font-size:12px;line-height:1.7;margin-top:8px;color:var(--muted)}
+    .role-date{display:block;margin-top:3px;color:#737373}
+    .item p{transition:none}
+    #projects .item{padding:25px 0}
+    #projects .item-title{font-size:17px;letter-spacing:-.015em}
+    #projects .item-title a::after{display:none}
+    #projects .item-title a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+    .project-copy{min-width:0}
+    .project-result{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.7;margin:16px 0 11px;color:var(--signal);font-variant-numeric:tabular-nums}
+    .result-mark{display:block;width:12px;height:1px;background:currentColor;flex-shrink:0}
+    .result-context{color:var(--muted);margin-left:5px}
+    .engineering-notes{font-size:14px}
+    summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;width:fit-content;min-height:40px;color:var(--muted);user-select:none;transition:color .2s}
+    summary::-webkit-details-marker{display:none}
+    summary:hover,details[open]>summary{color:var(--signal)}
+    .disclosure-icon{position:relative;width:9px;height:9px;display:inline-block}
+    .disclosure-icon::before,.disclosure-icon::after{content:"";position:absolute;background:currentColor;transition:transform .2s}
+    .disclosure-icon::before{width:9px;height:1px;left:0;top:4px}
+    .disclosure-icon::after{width:1px;height:9px;left:4px;top:0}
+    details[open] .disclosure-icon::after{transform:rotate(90deg)}
+    .notes-body{padding:14px 0 6px;border-top:1px solid var(--line);margin-top:6px}
+    .notes-body p{margin:0 0 14px}
+    .notes-body .measurement-note{font-size:12px;line-height:1.7;color:var(--muted)}
+    .notes-body>a{font-size:13px;text-underline-offset:4px}
+    .benchmark{border-collapse:collapse;width:100%;margin:22px 0;font-size:12px;font-variant-numeric:tabular-nums}
+    .benchmark caption{text-align:left;color:var(--ink);font-size:13px;margin-bottom:7px}
+    .benchmark th{font-weight:400;text-align:left;color:var(--muted)}
+    .benchmark th,.benchmark td{padding:7px 0;border-bottom:1px solid var(--line)}
+    .benchmark td,.benchmark th:not(:first-child){text-align:right}
+    .benchmark td:last-child{color:var(--signal)}
+    #projects .project-diagram{top:31px;transform:none}
+    .interest-list .item{grid-template-columns:158px minmax(0,1fr);padding:17px 0}
+    .more p{color:var(--muted)}
+    .more .section-note{margin-top:20px;font-size:14px}
+    #contact{padding-top:29px;border-top:1px solid var(--line);margin-bottom:65px}
+    #contact h2{font:400 30px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin-bottom:18px}
+    .contact-intro{color:var(--muted);max-width:56ch;font-size:15px}
+    #contact>p>a{overflow-wrap:anywhere;text-decoration-color:#bbb;text-underline-offset:6px}
+    .social{font-size:13px;gap:23px;margin-top:23px}
+    .social a{padding:4px 0}
+    footer{padding-bottom:35px;font-size:12px}
+    .reading-trace{height:1px;background:transparent}
+    .reading-trace span{background:#344f64;opacity:.6}
+    [data-resting] *,[data-resting] *::after,[data-resting]::after{animation-play-state:paused!important}
+    @media(min-width:1280px){#projects .project-diagram{width:min(280px,calc((100vw - 700px)/2 - 52px))}}
+    @media(min-width:1500px){.project-diagram{left:calc(100% + 50px)}}
+    @media(max-width:1279px){
+      #projects .project-diagram{display:block;position:relative;top:auto;left:auto;grid-column:2;width:min(280px,100%);margin:6px 0 0;transform:none;color:#888}
+      #projects .project-diagram::before{display:none}
+      #projects .item{row-gap:17px}
+    }
+    @media(max-width:700px){#about::before{inset:0}main{padding-top:43px}section{margin-bottom:55px}h1{font-size:38px}.about .intro{font-size:17px}.about .about-context{font-size:14px}.intro-links{gap:23px}.item{gap:20px;grid-template-columns:142px minmax(0,1fr)}.interest-list .item{grid-template-columns:142px minmax(0,1fr)}.desktop-break{display:none}}
+    @media(max-width:560px){
+      .page{width:calc(100% - 40px)}header{flex-wrap:wrap;gap:14px;padding:23px 0 17px}.name{font-size:23px}nav{width:100%;justify-content:space-between;font-size:13px;gap:10px}header.is-scrolled{padding:12px 0 8px;gap:5px}.name{line-height:1.3}
+      main{padding-top:34px;scroll-margin-top:120px}h1{font-size:36px;max-width:16ch;line-height:1.15;margin-bottom:23px}.about .intro{line-height:1.65}.intro-links{font-size:13px;gap:22px;margin-top:22px}
+      .item,.interest-list .item{grid-template-columns:1fr;gap:10px;padding:19px 0}.item small{margin-top:5px}.role-date{display:inline;margin-left:9px}.item small br{display:none}
+      #projects .item{padding:24px 0;gap:13px}#projects .project-diagram{grid-column:1;margin:7px auto 1px;width:260px;max-width:100%}
+      .project-result{font-size:12px;gap:8px;margin-top:15px}.result-context{margin-left:3px}summary{min-height:44px}.project-copy{font-size:15px}.engineering-notes{font-size:14px}.notes-body{padding-top:16px}
+      .interest-list .item{gap:6px}.interest-list p{font-size:15px}.more p{font-size:15px}#contact{margin-bottom:45px;scroll-margin-top:120px}footer{font-size:12px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.intro-links a:hover span{transform:none}}
+    @media print{header{position:static}.reading-trace,.intro-links,.project-diagram,footer{display:none!important}.page{width:100%;max-width:700px}main{padding-top:20px}section{margin-bottom:30px}.item{break-inside:avoid}a{color:#171717}details{display:none}}
+
+    /* A palette for every surface, including the marginal drawings. */
+    :root{--paper:#fff;--header-paper:rgba(255,255,255,.96);--header-shadow:rgba(255,255,255,.98);--diagram:#888;--diagram-text:#777;--node-fill:#fff;--theme-focus:#344f64}
+    html[data-theme="dark"]{color-scheme:dark;--paper:#151616;--ink:#ededeb;--muted:#aaa9a5;--line:#383a39;--link:#ededeb;--steel:#a9c1d1;--bronze:#c9b296;--header-paper:rgba(21,22,22,.96);--header-shadow:rgba(21,22,22,.98);--diagram:#a3a6a4;--diagram-text:#b5b8b5;--node-fill:#151616;--theme-focus:#c2d5df}
+    body{background:var(--paper)}
+    header{background:var(--header-paper);box-shadow:0 0 0 100vmax var(--header-shadow)}
+    .skip{background:var(--paper);color:var(--ink)}
+    .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;padding:8px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:50%;margin-left:16px}
+    .theme-toggle:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+    .theme-toggle:focus-visible{outline:2px solid var(--theme-focus);outline-offset:3px}
+    .theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .theme-sun{display:none}html[data-theme="dark"] .theme-sun{display:block}html[data-theme="dark"] .theme-moon{display:none}
+    html[data-theme="dark"] nav a{color:#c2c2be}
+    html[data-theme="dark"] .project-diagram{color:var(--diagram)}
+    html[data-theme="dark"] .project-diagram text{fill:var(--diagram-text)}
+    html[data-theme="dark"] .project-diagram .node{fill:var(--node-fill)}
+    html[data-theme="dark"] #projects .item{--signal:#aec8d8;--signal-soft:#849da9}
+    html[data-theme="dark"] #projects .item:nth-child(2){--signal:#d0b895;--signal-soft:#a9977e}
+    html[data-theme="dark"] .project-diagram.experience-timeline,html[data-theme="dark"] .margin-art{--signal:#aec8d8}
+    html[data-theme="dark"] .timeline-stop:last-of-type,html[data-theme="dark"] .margin-art.warm{--signal:#d0b895}
+    html[data-theme="dark"] .timeline-track{background:#545957}
+    html[data-theme="dark"] #projects .item:is(:hover,:focus-within) .project-diagram,html[data-theme="dark"] #experience .section-list:has(.item:hover) .experience-timeline,html[data-theme="dark"] .experience-timeline:hover,html[data-theme="dark"] .margin-art:hover{color:#dededb}
+    html[data-theme="dark"] .role-date{color:var(--muted)}
+    html[data-theme="dark"] .reading-trace span{background:#a9c1d1}
+    html[data-theme="dark"] #about::before{filter:brightness(3)}
+    html[data-theme="dark"] ::selection{background:#526674;color:#fff}
+    html[data-theme="dark"] :is(a,summary,button):focus-visible{outline-color:var(--theme-focus)}
+    html[data-theme="dark"] .intro-links a,html[data-theme="dark"] #contact>p>a{ text-decoration-color:#858b87}
+    @media(max-width:560px){header{position:sticky}.theme-toggle{position:absolute;right:0;top:18px;margin:0}header.is-scrolled .theme-toggle{top:8px}nav{padding-right:0}}
+    @media(max-width:390px){header nav{width:100%}}
+    .theme-wave{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:var(--wave-color)}
+    ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+    ::view-transition-old(root){z-index:1}
+    ::view-transition-new(root){z-index:2}
+    @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
   </style>
 </head>
-<body>
+<body id="top">
   <div class="reading-trace" aria-hidden="true"><span></span></div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <header>
-      <a class="name" href="#top" id="top">Kushagra Sharan</a>
-      <nav aria-label="Main navigation"><a href="#about">about</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#contact">contact</a></nav>
+      <a class="name" href="#top">Kushagra Sharan</a>
+      <nav aria-label="Main navigation"><a href="#about">about</a><a href="#projects">projects</a><a href="#experience">experience</a><a href="#contact">contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="theme-moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M19.1 4.9l-1.4 1.4 M6.3 17.7l-1.4 1.4"/></g></svg></button>
     </header>
     <main id="main">
       <section class="about margin-study" id="about" aria-labelledby="about-title">
@@ -166,31 +281,17 @@
         <p class="muted">I was an AI/ML intern at the Centre for Railway Information Systems, where I built tools for railway data. I’d like to work on AI research and engineering, especially the systems around language models. For now, I’m learning by building software, measuring changes, and tracing bugs to their source.</p>
       </section>
 
-      <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
-        <div class="section-list">
-          <article class="item"><div><span class="item-title">Centre for Railway Information Systems</span><small>AI/ML Intern · May—August 2026</small></div><p>I built a Text-to-SQL system that retrieves railway schema context, generates queries locally, and validates them before execution. I also built metadata-discovery tools for large IBM Db2 environments, using graph representations, vector search, and LLM-generated descriptions.</p></article>
-          <article class="item"><div><span class="item-title">Ernst &amp; Young</span><small>AI Intern · Tax Technology · July—August 2025</small></div><p>In eight weeks, I shipped four systems: NLP pipelines, a financial assistant, a live analytics dashboard, and invoice automation. I fine-tuned MiniLM embeddings for financial schema matching.</p></article>
-          <div class="project-diagram experience-timeline" aria-hidden="true">
-            <div class="timeline-track"></div>
-            <svg class="timeline-stop" viewBox="0 0 280 64" fill="none">
-              <path class="wire faint" d="M44 32H90 M90 17V47 M90 17H98 M90 47H98"/>
-              <circle class="node" cx="44" cy="32" r="6"/><circle class="pulse" cx="44" cy="32" r="2.5"/><circle class="signal-ring" cx="44" cy="32" r="6"/>
-              <text x="111" y="24">CRIS · 2026</text><text x="111" y="41">May — August</text>
-            </svg>
-            <svg class="timeline-stop" viewBox="0 0 280 64" fill="none">
-              <path class="wire faint" d="M44 32H90 M90 17V47 M90 17H98 M90 47H98"/>
-              <circle class="node" cx="44" cy="32" r="6"/><circle class="pulse" cx="44" cy="32" r="2.5" style="animation-delay:-2.5s"/><circle class="signal-ring" cx="44" cy="32" r="6"/>
-              <text x="111" y="24">EY · 2025</text><text x="111" y="41">July — August</text>
-            </svg>
-          </div>
-        </div>
-      </section>
-
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected projects</h2>
         <div class="section-list">
-          <article class="item"><div><span class="item-title"><a href="https://github.com/kshgrshrn/tdms-assistant-hybrid" target="_blank" rel="noopener noreferrer">Multilingual Text-to-SQL ↗</a></span><small>Python · FastAPI · Ollama · ChromaDB · PostgreSQL</small></div><p>The service searches the <span class="hover-text">database schema</span> before asking a local model to generate SQL. Pruning irrelevant context and tuning inference cut query time from about 50 seconds to 4; four services run together through Docker Compose.</p><div class="project-diagram" aria-hidden="true"><svg viewBox="0 0 280 144" fill="none">
+          <article class="item"><div><span class="item-title"><a href="https://github.com/kshgrshrn/tdms-assistant-hybrid" target="_blank" rel="noopener noreferrer">Multilingual Text-to-SQL&nbsp;↗</a></span><small>Python, FastAPI, Ollama,<br> ChromaDB, PostgreSQL</small></div><div class="project-copy"><p>Ask a railway-data question in English, Hindi, or Hinglish. The system retrieves the relevant schema, generates SQL with a local model, and checks it before querying PostgreSQL.</p>
+<div class="project-result"><span class="result-mark" aria-hidden="true"></span><span>~50s to ~4s <span class="result-context">local inference</span></span></div>
+<details class="engineering-notes"><summary>Engineering notes<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="notes-body">
+<p>Retrieving only relevant schema context reduces the model’s token budget. Together with inference tuning, this brought local inference from roughly 50 seconds to 4. Four services run through Docker Compose.</p>
+<p>Generated SQL is parsed before execution to enforce read-only queries and result limits. The database path is drawn alongside; the assistant also retrieves passages from technical manuals.</p>
+<p class="measurement-note">Timing is from my local setup, not a benchmark across hardware. The repository includes a sample schema and 50 curated evaluation questions.</p>
+<a href="https://github.com/kshgrshrn/tdms-assistant-hybrid" target="_blank" rel="noopener noreferrer">Read the code <span aria-hidden="true">↗</span></a>
+</div></details></div><div class="project-diagram" aria-hidden="true"><svg viewBox="0 0 280 144" fill="none">
 <!-- Database path: retrieve context, generate SQL, validate, execute, return. -->
 <g class="wire faint">
   <path d="M12 22H52V46H30L21 53V46H12Z M20 30H43 M20 37H36"/>
@@ -223,7 +324,14 @@
   <text x="32" y="138">answer</text><text x="136" y="138">PostgreSQL</text><text x="240" y="138">SQL check</text>
 </g>
 </svg></div></article>
-          <article class="item"><div><span class="item-title"><a href="https://github.com/kshgrshrn/Semantic-GST-Schema-Standardization-Engine" target="_blank" rel="noopener noreferrer">GST Schema Engine ↗</a></span><small>Python · Sentence Transformers · JSONL</small></div><p>I fine-tuned MiniLM embeddings with hard-negative mining to map 287 financial header variants to 61 canonical fields. Confidence thresholds and collision handling catch <span class="hover-text">ambiguous matches</span>; the model gained 8.7% in Top-1 accuracy and 9.4% in macro F1, while batch encoding cut latency about 15×.</p><div class="project-diagram" aria-hidden="true"><svg viewBox="0 0 280 154" fill="none">
+          <article class="item"><div><span class="item-title"><a href="https://github.com/kshgrshrn/Semantic-GST-Schema-Standardization-Engine" target="_blank" rel="noopener noreferrer">GST Schema Engine&nbsp;↗</a></span><small>Python, Sentence<br> Transformers, JSONL</small></div><div class="project-copy"><p>Different spreadsheets give the same tax field different names. I fine-tuned MiniLM to map those headers to a 61-field GST schema, with confidence checks and an audit trail for uncertain matches.</p>
+<div class="project-result"><span class="result-mark" aria-hidden="true"></span><span>287 header variants <span class="result-context">in the reported evaluation</span></span></div>
+<details class="engineering-notes"><summary>Engineering notes<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="notes-body">
+<p>Batch encoding compares incoming headers against the canonical schema. If two columns map to one field, the higher-scoring match wins; the other is flagged for review. Every decision is written to a JSONL audit log.</p>
+<table class="benchmark"><caption>Public V3 results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">Fine-tuned</th></tr></thead><tbody><tr><th scope="row">Top-1 accuracy</th><td>58.19%</td><td>66.55%</td></tr><tr><th scope="row">Macro F1</th><td>61.16%</td><td>72.30%</td></tr><tr><th scope="row">Time / column</th><td>4.16 ms</td><td>0.36 ms</td></tr></tbody></table>
+<p class="measurement-note">Results reported in the repository. Similar tax categories and extreme abbreviations remain difficult; flagged matches still need human review.</p>
+<a href="https://github.com/kshgrshrn/Semantic-GST-Schema-Standardization-Engine#performance" target="_blank" rel="noopener noreferrer">Read the evaluation <span aria-hidden="true">↗</span></a>
+</div></details></div><div class="project-diagram" aria-hidden="true"><svg viewBox="0 0 280 154" fill="none">
 <g class="wire faint"><path d="M23 24C81 24 75 52 125 52 M23 50C81 50 75 52 125 52 M23 76C81 76 75 52 125 52 M23 102C81 102 75 100 125 100 M23 128C81 128 75 100 125 100 M125 52L224 42 M125 52L224 76 M125 100L224 76 M125 100L224 110"/><path d="M110 38H140V66H110Z M110 86H140V114H110Z M214 32H258V52H214Z M214 66H258V86H214Z M214 100H258V120H214Z"/></g>
 <g class="packet"><path pathLength="99" d="M23 24C81 24 75 52 125 52L224 42"/><path pathLength="99" d="M23 76C81 76 75 52 125 52L224 76" style="animation-delay:-4s"/><path pathLength="99" d="M23 128C81 128 75 100 125 100L224 110" style="animation-delay:-8s"/></g>
 <g class="node"><circle cx="23" cy="24" r="3"/><circle cx="23" cy="50" r="3"/><circle cx="23" cy="76" r="3"/><circle cx="23" cy="102" r="3"/><circle cx="23" cy="128" r="3"/></g><g><circle class="signal-ring" cx="125" cy="52" r="5"/><circle class="signal-ring" cx="125" cy="100" r="5"/></g><circle class="pulse" cx="125" cy="52" r="3"/><circle class="pulse" cx="125" cy="100" r="3" style="animation-delay:-2.5s"/>
@@ -232,11 +340,32 @@
         </div>
       </section>
 
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div class="section-list">
+          <article class="item"><div><span class="item-title">Centre for Railway Information Systems</span><small>AI/ML intern<span class="role-date">May–August 2026</span></small></div><p>Built a multilingual assistant for railway data, from schema retrieval to local SQL generation and validation. I also worked on metadata discovery for large IBM Db2 databases, combining graph representations, vector search, and model-generated descriptions.</p></article>
+          <article class="item"><div><span class="item-title">Ernst &amp; Young</span><small>AI intern, Tax Technology<span class="role-date">July–August 2025</span></small></div><p>Built NLP pipelines, a financial assistant, live analytics, and invoice automation over eight weeks. I fine-tuned MiniLM embeddings to match inconsistent financial headers to a shared schema.</p></article>
+          <div class="project-diagram experience-timeline" aria-hidden="true">
+            <div class="timeline-track"></div>
+            <svg class="timeline-stop" viewBox="0 0 280 64" fill="none">
+              <path class="wire faint" d="M44 32H90 M90 17V47 M90 17H98 M90 47H98"/>
+              <circle class="node" cx="44" cy="32" r="6"/><circle class="pulse" cx="44" cy="32" r="2.5"/><circle class="signal-ring" cx="44" cy="32" r="6"/>
+              <text x="111" y="24">CRIS · 2026</text><text x="111" y="41">May — August</text>
+            </svg>
+            <svg class="timeline-stop" viewBox="0 0 280 64" fill="none">
+              <path class="wire faint" d="M44 32H90 M90 17V47 M90 17H98 M90 47H98"/>
+              <circle class="node" cx="44" cy="32" r="6"/><circle class="pulse" cx="44" cy="32" r="2.5" style="animation-delay:-2.5s"/><circle class="signal-ring" cx="44" cy="32" r="6"/>
+              <text x="111" y="24">EY · 2025</text><text x="111" y="41">July — August</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
       <section class="margin-study" aria-labelledby="interests-title">
         <h2 id="interests-title">What I’m curious about</h2>
         <div class="section-list interest-list">
-          <div class="item"><span class="item-title">Model systems</span><p>Inference optimization, retrieval, and evaluation. I’m interested in the engineering choices that change what a model can answer and how long it takes.</p></div>
-          <div class="item"><span class="item-title">Model behavior</span><p>Mechanistic interpretability, alignment, and steerability. I’m curious how a model’s internal representations relate to its outputs, and how interventions change its behavior.</p></div>
+          <div class="item"><span class="item-title">Model systems</span><p>How retrieval, inference, and evaluation change what a model can answer, and how long the answer takes.</p></div>
+          <div class="item"><span class="item-title">Model behavior</span><p>How a model’s internal representations relate to its outputs, and what happens when we intervene. I’m reading about interpretability, alignment, and steerability.</p></div>
           <div class="item"><span class="item-title">Computation</span><p>Distributed systems, GPU programming, scientific computing, and the mathematics behind machine learning.</p></div>
         </div>
       <div class="project-diagram margin-art" aria-hidden="true"><svg viewBox="0 0 180 190" fill="none">
@@ -253,9 +382,8 @@
 
       <section class="more margin-study" aria-labelledby="more-title">
         <h2 id="more-title">Away from the screen</h2>
-        <p>I read about physics, mathematics, and the philosophy of science, then usually end up following a reference into another field. Away from work, I’m into books, electronic music, and films that take an unconventional route.</p>
+        <p>I read about physics, mathematics, and the philosophy of science, usually following a reference into another field. Otherwise: books, electronic music, and films that take an unconventional route.</p>
         <p class="section-note">Before focusing on AI, I led human-factors engineering for a 50+ person team in the NASA Space Settlement Design Competition. Our team was a national winner, Asian regional winner, and international runner-up.</p>
-        <p><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a></p>
       <div class="project-diagram margin-art warm" aria-hidden="true"><svg viewBox="0 0 180 140" fill="none">
 <g class="wire faint"><path d="M10 25H170V115H10Z M10 36H170 M10 104H170"/>
 <path d="M17 29H22V32H17Z M17 108H22V111H17Z"/><path d="M29 29H34V32H29Z M29 108H34V111H29Z"/><path d="M41 29H46V32H41Z M41 108H46V111H41Z"/><path d="M53 29H58V32H53Z M53 108H58V111H53Z"/><path d="M65 29H70V32H65Z M65 108H70V111H65Z"/><path d="M77 29H82V32H77Z M77 108H82V111H77Z"/><path d="M89 29H94V32H89Z M89 108H94V111H89Z"/><path d="M101 29H106V32H101Z M101 108H106V111H101Z"/><path d="M113 29H118V32H113Z M113 108H118V111H113Z"/><path d="M125 29H130V32H125Z M125 108H130V111H125Z"/><path d="M137 29H142V32H137Z M137 108H142V111H137Z"/><path d="M149 29H154V32H149Z M149 108H154V111H149Z"/><path d="M161 29H166V32H161Z M161 108H166V111H161Z"/></g>
@@ -268,7 +396,8 @@
       </section>
 
       <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
+        <h2 id="contact-title">Let’s talk.</h2>
+        <p class="contact-intro">I’d like to work on AI research and engineering. If you’re working on a related problem, I’d be glad to hear about it.</p>
         <p><a href="mailto:kushagrasharan2006@gmail.com">kushagrasharan2006@gmail.com</a></p>
         <div class="social"><a href="https://github.com/kshgrshrn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/kushagrasharan/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/kshgrshrn" target="_blank" rel="noopener noreferrer">X</a></div>
       </section>
@@ -277,6 +406,28 @@
   </div>
   <script>
     (function(){
+      var themeButton=document.querySelector('.theme-toggle');
+      function syncTheme(){var dark=document.documentElement.dataset.theme==='dark';themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeButton.title=dark?'Switch to light mode':'Switch to dark mode';document.querySelector('meta[name="theme-color"]').setAttribute('content',dark?'#151616':'#ffffff')}
+      syncTheme();
+      var themeTransition=null;
+      themeButton.addEventListener('click',function(){
+        if(themeTransition)return;
+        var dark=document.documentElement.dataset.theme!=='dark';
+        function apply(){document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch(e){}syncTheme()}
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return}
+        var rect=themeButton.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+        var radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+        if(!document.startViewTransition){
+          var wave=document.createElement('div');wave.className='theme-wave';wave.setAttribute('aria-hidden','true');
+          wave.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(radius*2)+'px;height:'+(radius*2)+'px;--wave-color:'+(dark?'#151616':'#ffffff');
+          document.body.appendChild(wave);themeTransition=wave;
+          var animation=wave.animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+          animation.finished.then(function(){apply();wave.remove();themeTransition=null}).catch(function(){apply();wave.remove();themeTransition=null});return;
+        }
+        var t=document.startViewTransition(apply);themeTransition=t;
+        t.ready.then(function(){document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+radius+'px at '+x+'px '+y+'px)']},{duration:760,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
+        t.finished.finally(function(){themeTransition=null});
+      });
       var experienceList=document.querySelector("#experience .section-list");
       var timeline=experienceList.querySelector(".experience-timeline");
       function alignTimeline(){
@@ -307,36 +458,20 @@
       updateScrollState();
 
       var navLinks=Array.from(document.querySelectorAll("nav a[href^='#']"));
-      var sectionLinks=new Map(navLinks.map(function(link){return [link.getAttribute("href").slice(1),link]}));
+      var navSections=navLinks.map(function(link){return document.querySelector(link.getAttribute("href"))});
+      function updateNavigation(){
+        var active=0;
+        navSections.forEach(function(section,index){if(section.getBoundingClientRect().top<=160)active=index});
+        if(scrollY+innerHeight>=document.documentElement.scrollHeight-8)active=navLinks.length-1;
+        navLinks.forEach(function(link,index){if(index===active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")});
+      }
+      addEventListener("scroll",updateNavigation,{passive:true});
+      addEventListener("resize",updateNavigation);
+      updateNavigation();
+      // Ambient diagrams rest when offscreen; content is never hidden for animation.
       if("IntersectionObserver" in window){
-        var navObserver=new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
-            if(!entry.isIntersecting)return;
-            var active=sectionLinks.get(entry.target.id);
-            if(active){
-              navLinks.forEach(function(link){link.removeAttribute("aria-current")});
-              active.setAttribute("aria-current","location");
-            }
-          });
-        },{rootMargin:"-32% 0px -58% 0px",threshold:0});
-        document.querySelectorAll("main section[id]").forEach(function(section){navObserver.observe(section)});
-
-        if(!reduced){
-          document.documentElement.classList.add("motion-ready");
-          var rows=Array.from(document.querySelectorAll(".section-list .item"));
-          var revealObserver=new IntersectionObserver(function(entries){
-            entries.forEach(function(entry){
-              if(!entry.isIntersecting)return;
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            });
-          },{threshold:.08,rootMargin:"0px 0px -4% 0px"});
-          rows.forEach(function(row,index){
-            row.classList.add("reveal-row");
-            row.style.setProperty("--row-delay",(index%4)*45+"ms");
-            revealObserver.observe(row);
-          });
-        }
+        var diagramObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.target.toggleAttribute("data-resting",!entry.isIntersecting)})},{rootMargin:"80px"});
+        document.querySelectorAll(".project-diagram").forEach(function(diagram){diagramObserver.observe(diagram)});
       }
     })();
   </script>
