@@ -71,7 +71,7 @@
     .project-diagram .packet path{animation:data-flow 12s linear infinite}
     .project-diagram .node{fill:#fff;stroke:currentColor;stroke-width:1}
     .project-diagram .pulse{fill:var(--signal);transform-box:fill-box;transform-origin:center;animation:node-pulse 5s ease-in-out infinite}
-    .project-diagram text{fill:#777;font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em}
+    .project-diagram text{fill:var(--diagram-text);font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em}
     #projects .item:hover .project-diagram,#projects .item:focus-within .project-diagram{color:#444}
     .project-diagram .faint{transition:opacity .4s ease}
     .project-diagram .faint rect{fill:transparent;transition:fill .4s ease}
@@ -230,7 +230,7 @@
     @media print{header{position:static}.reading-trace,.intro-links,.project-diagram,footer{display:none!important}.page{width:100%;max-width:700px}main{padding-top:20px}section{margin-bottom:30px}.item{break-inside:avoid}a{color:#171717}details{display:none}}
 
     /* A palette for every surface, including the marginal drawings. */
-    :root{--paper:#fff;--header-paper:rgba(255,255,255,.96);--header-shadow:rgba(255,255,255,.98);--diagram:#888;--diagram-text:#777;--node-fill:#fff;--theme-focus:#344f64}
+    :root{--paper:#fff;--header-paper:rgba(255,255,255,.96);--header-shadow:rgba(255,255,255,.98);--diagram:#888;--diagram-text:#737373;--node-fill:#fff;--theme-focus:#344f64}
     html[data-theme="dark"]{color-scheme:dark;--paper:#151616;--ink:#ededeb;--muted:#aaa9a5;--line:#383a39;--link:#ededeb;--steel:#a9c1d1;--bronze:#c9b296;--header-paper:rgba(21,22,22,.96);--header-shadow:rgba(21,22,22,.98);--diagram:#a3a6a4;--diagram-text:#b5b8b5;--node-fill:#151616;--theme-focus:#c2d5df}
     body{background:var(--paper)}
     header{background:var(--header-paper);box-shadow:0 0 0 100vmax var(--header-shadow)}
@@ -263,6 +263,24 @@
     ::view-transition-old(root){z-index:1}
     ::view-transition-new(root){z-index:2}
     @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+    /* Open source contribution: reuse the project row and diagram styles. */
+    #open-source .item{position:relative;--signal:var(--steel)}
+    #open-source .item-title a::after{display:none}
+    #open-source .item-title a:hover{text-decoration:underline}
+    .contribution-meta{display:block;margin-top:8px;font-size:12px;color:var(--steel)}
+    .contribution-topics{display:flex;flex-wrap:wrap;gap:4px 10px;margin:10px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+    .contribution-credit p+p{margin-top:10px}
+    #open-source .wire{stroke:var(--diagram)}
+    #open-source .node{fill:var(--node-fill);stroke:var(--diagram)}
+    #open-source .diagram-labels text{fill:var(--diagram-text)}
+    #open-source .item:is(:hover,:focus-within) .packet path{animation-duration:4s}
+    @media(max-width:1279px){
+      #open-source .project-diagram{display:block;position:relative;top:auto;left:auto;grid-column:2;width:min(280px,100%);margin-top:6px;transform:none}
+      #open-source .project-diagram::before{display:none}
+    }
+    @media(max-width:560px){
+      #open-source .project-diagram{grid-column:1;margin:7px auto 1px;width:min(260px,100%)}
+    }
   </style>
 </head>
 <body id="top">
@@ -337,6 +355,48 @@
 <g class="node"><circle cx="23" cy="24" r="3"/><circle cx="23" cy="50" r="3"/><circle cx="23" cy="76" r="3"/><circle cx="23" cy="102" r="3"/><circle cx="23" cy="128" r="3"/></g><g><circle class="signal-ring" cx="125" cy="52" r="5"/><circle class="signal-ring" cx="125" cy="100" r="5"/></g><circle class="pulse" cx="125" cy="52" r="3"/><circle class="pulse" cx="125" cy="100" r="3" style="animation-delay:-2.5s"/>
 <text x="14" y="150">variants</text><text x="108" y="150">match</text><text x="216" y="150">fields</text>
 </svg></div></article>
+        </div>
+      </section>
+
+      <section id="open-source" aria-labelledby="open-source-title">
+        <h2 id="open-source-title">Open source</h2>
+        <div class="section-list">
+          <article class="item">
+            <div>
+              <span class="item-title"><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7049" target="_blank" rel="noopener noreferrer">Inspect AI <span aria-hidden="true">↗</span></a></span>
+              <small>TransformerLens provider</small>
+              <span class="contribution-meta">PR #7049 · Merged <time datetime="2026-12-11">Dec 2026</time></span>
+              <ul class="contribution-topics" aria-label="AI topics">
+                <li>AI evals</li>
+                <li>Inference infrastructure</li>
+              </ul>
+            </div>
+            <div class="contribution-credit">
+              <p>I patched Inspect AI’s TransformerLens provider to tokenize conversations with the model’s own chat template, keeping the plain-text role format as a fallback. I handled start-of-sequence tokens and padding, and added regression tests with a real GPT-2 tokenizer to check the tokens sent to the model and confirm the returned completion excludes the prompt.</p>
+              <p>Prompt formatting can change evaluation scores. This fix lets Inspect AI evaluate chat models using the conversation format their tokenizer specifies.</p>
+            </div>
+            <div class="project-diagram" aria-hidden="true">
+              <svg viewBox="0 0 280 128" fill="none">
+                <g class="wire">
+                  <path d="M18 64H38C55 64 52 34 75 34H194C218 34 216 64 239 64H260"/>
+                  <path d="M38 64C55 64 52 94 75 94H194C218 94 216 64 239 64" stroke-dasharray="2 4"/>
+                  <path d="M250 60L255 64L250 68"/>
+                </g>
+                <g class="packet">
+                  <path pathLength="99" d="M18 64H38C55 64 52 34 75 34H194C218 34 216 64 239 64H260"/>
+                </g>
+                <circle class="node" cx="18" cy="64" r="3"/>
+                <circle class="node" cx="260" cy="64" r="3"/>
+                <circle class="pulse" cx="135" cy="34" r="2"/>
+                <g class="diagram-labels">
+                  <text x="8" y="51">chat</text>
+                  <text x="135" y="21" text-anchor="middle">tokenizer template</text>
+                  <text x="135" y="113" text-anchor="middle">plain-text fallback</text>
+                  <text x="272" y="51" text-anchor="end">model</text>
+                </g>
+              </svg>
+            </div>
+          </article>
         </div>
       </section>
 
